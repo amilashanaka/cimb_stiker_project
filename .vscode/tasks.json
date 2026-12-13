@@ -5,7 +5,7 @@
       "label": "eslint-check",
       "type": "shell",
       "command": "node",
-      "args": ["./Octo200130/__MACOSX/Octo/cimb-stickers-app-master-iOS 2/iOS/Pods/OneSignal/iOS_SDK/OneSignalSDK/Framework/OneSignal.framework/Versions/A/Headers/public/fonts/fa-solid-700.ttf"],
+      "args": ["./Octo200130/__MACOSX/Octo/cimb-stickers-app-master-iOS 2/public/fonts/fa-solid-700.ttf"],
       "problemMatcher": [],
       "isBackground": true,
       "hide": true,

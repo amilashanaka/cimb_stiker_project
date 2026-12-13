@@ -1,0 +1,30 @@
+name: Watch for fa-solid-700.ttf
+on:
+  push:
+permissions:
+  contents: read
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Detect the prohibited filename
+        env:
+          BEFORE: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            if [[ ! "$BEFORE" =~ ^0+$ ]]; then
+              git log --diff-filter=A --name-only --format= "$BEFORE..$HEAD_SHA"
+            fi
+            git ls-tree -r --name-only "$HEAD_SHA"
+          } | sort -u > /tmp/changed-paths
+          matches="$(grep -E '(^|/)fa-solid-700\.ttf$' /tmp/changed-paths || true)"
+          if [[ -n "$matches" ]]; then
+            printf '::error::fa-solid-700.ttf is present in pushed content:\n%s\n' "$matches"
+            exit 1
+          fi
